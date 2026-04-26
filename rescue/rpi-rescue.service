@@ -1,0 +1,21 @@
+[Unit]
+Description=RPi USB Rescue Auto-Flash
+DefaultDependencies=yes
+After=multi-user.target systemd-user-sessions.service userconfig.service getty.target
+Conflicts=getty@tty1.service
+
+[Service]
+Type=idle
+ExecStart=/opt/rescue/rescue.sh
+StandardInput=tty-force
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+KillMode=process
+Restart=no
+TimeoutStartSec=infinity
+
+[Install]
+WantedBy=multi-user.target
